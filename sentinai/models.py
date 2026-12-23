@@ -48,8 +48,10 @@ def rfc5737(ip: str) -> bool:
 
 def next_id(prefix: str, used: Iterable[str]) -> str:
     """Deterministic id generator: prefix-N where N = max used + 1."""
-    nums = [int(m) for m in (re.search(r"(\d+)$", i).group(1) if re.search(r"(\d+)$", i) else "0")
-            for i in used]
+    nums = []
+    for i in used:
+        m = re.search(r"(\d+)$", i)
+        nums.append(int(m.group(1)) if m else 0)
     return f"{prefix}-{max(nums) + 1 if nums else 1}"
 
 
